@@ -45,7 +45,7 @@ public class AuthService {
                         .authorities(usuario.getRole().name())
                         .build()
         );
-        return new AuthResponse(token, usuario.getEmail(), usuario.getRole().name());
+        return new AuthResponse(token, usuario.getId(), usuario.getEmail(), usuario.getNombre(), usuario.getRole().name());
     }
 
     public AuthResponse login(LoginRequest request) {
@@ -63,6 +63,6 @@ public class AuthService {
                         .authorities(usuario.getRole().name())
                         .build()
         );
-        return new AuthResponse(token, usuario.getEmail(), usuario.getRole().name());
+        return new AuthResponse(token, usuario.getId(), usuario.getEmail(), usuario.getNombre(), usuario.getRole().name());
     }
 }

@@ -1,7 +1,14 @@
-# 🛍️ E-Commerce Apple Argentina — Backend API
+# 🛍️ E-Commerce Apple Argentina — Backend API + Frontend React
 
-API REST desarrollada con **Spring Boot** para un sistema de e-commerce de productos Apple.  
+Proyecto **full‑stack** de un e-commerce de productos Apple:
+- **Backend** API REST en **Spring Boot** (Actividades 1 y 2).
+- **Frontend** SPA en **React + Vite** que consume la API (Actividad 3) → carpeta [`frontend/`](frontend/).
+
 Trabajo Práctico Obligatorio — Aplicaciones Interactivas — Primer Cuatrimestre 2026 — UADE.
+
+> 🍎 **¿Buscás el frontend?** Toda la documentación de la app React está en
+> [`frontend/README.md`](frontend/README.md). Para levantar **todo junto** (DB + backend + frontend)
+> con un solo comando, mirá la sección [🐳 Docker Compose](#-docker-compose-full-stack---recomendado-para-entrega).
 
 ---
 
@@ -28,6 +35,31 @@ Trabajo Práctico Obligatorio — Aplicaciones Interactivas — Primer Cuatrimes
 - **MySQL 8.x**
 - **Lombok**
 - **Maven**
+
+**Frontend (Actividad 3):** React 19 · React Router DOM 7 · Vite 6 · Axios · Nginx.
+
+---
+
+## 🍎 Actividad 3 — Frontend React
+
+La SPA vive en [`frontend/`](frontend/) y consume esta API. Implementa lo pedido por la consigna:
+
+- **`useEffect`** para las llamadas a endpoints: listado y filtrado de productos, detalle, órdenes.
+- **React Router** (`Link`, `useNavigate`, `useParams`, `useSearchParams`, rutas protegidas).
+- **`useContext`** para el estado global: `CartProvider` (carrito) y `AuthContext` (sesión JWT).
+- Estados de **carga/error** y renderizado condicional (`&&`, `||`, ternarios).
+- **Compra real** contra el backend: crear carrito → cargar items → `POST /checkout` → orden.
+
+👉 Detalle completo y cómo correrlo: [`frontend/README.md`](frontend/README.md).
+
+### Ajustes hechos al backend para la integración
+
+Para que el frontend pudiera integrarse, se hicieron **3 cambios mínimos** en el backend:
+
+1. **CORS habilitado** (`SecurityConfig`) para `localhost:*`, permitiendo que React consuma la API.
+2. **Catálogo público (solo `GET`)** de productos/categorías/fotos: la tienda se navega sin login.
+3. **`AuthResponse` ahora incluye `id` y `nombre`** del usuario (además de `token`, `email`, `role`),
+   necesarios para asociar el carrito/checkout/órdenes al usuario logueado.
 
 ---
 
@@ -204,8 +236,12 @@ Authorization: Bearer <tu_token_jwt>
 ### Reglas de acceso
 
 - `/api/auth/**` -> público
+- `GET` de `/api/productos/**`, `/api/categorias/**`, `/api/fotos/**` -> público (catálogo navegable sin login, para el frontend)
 - `/api/usuarios/**` -> solo `ROLE_ADMIN`
-- `/api/productos/**`, `/api/carritos/**`, `/api/items-carrito/**` -> requiere autenticación
+- `/api/carritos/**`, `/api/items-carrito/**`, `/api/ordenes/**` y el resto de operaciones (POST/PUT/DELETE) -> requiere autenticación
+
+> ℹ️ El catálogo se hizo público (solo lectura) en la Actividad 3 para que la tienda React
+> se pueda navegar sin iniciar sesión, igual que apple.com. La compra (carrito/checkout/órdenes) sí pide login.
 
 ### Cómo probar endpoints protegidos (JWT)
 La demo recomendada es: login -> token -> request con `Authorization`.
@@ -312,17 +348,23 @@ Swagger quedó habilitado sin token para facilitar pruebas y exploración de la 
 
 ---
 
-## 🐳 Docker Compose (backend + MySQL) - Recomendado para entrega
+## 🐳 Docker Compose (full-stack) - Recomendado para entrega
 
-Levantar todo (backend + DB):
+El `docker-compose.yml` levanta **tres servicios**: base de datos, backend y frontend.
+
 ```bash
 docker compose up -d --build
 ```
 
-Endpoints:
-- Backend: `http://localhost:8080`
-- Swagger: `http://localhost:8080/swagger-ui/index.html`
-- Health: `http://localhost:8080/actuator/health`
+| Servicio | URL / Puerto | Descripción |
+|----------|--------------|-------------|
+| 🛍️ **Frontend** (React + Nginx) | http://localhost:8081 | La tienda Apple Store |
+| ⚙️ **Backend** (Spring Boot) | http://localhost:8080 | API REST |
+| 📖 Swagger | http://localhost:8080/swagger-ui/index.html | Documentación de la API |
+| ❤️ Health | http://localhost:8080/actuator/health | Estado del backend |
+| 🗄️ MySQL | localhost:3306 | Base de datos |
+
+> El frontend (Nginx) reenvía internamente `/api` al backend, así que **el navegador solo necesita `http://localhost:8081`**.
 
 Re-seed (volver a cargar datos) si hace falta:
 ```bash

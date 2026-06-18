@@ -2,8 +2,17 @@ target/
 .git/
 .idea/
 .vscode/
+.claude/
 *.iml
 *.jar
+
+# macOS
+._*
+**/._*
+.DS_Store
+
+# El frontend tiene su propio build (servicio aparte); no va en el contexto del backend
+frontend/
 
 # No necesitamos tests para construir el jar (en el Dockerfile usamos -DskipTests)
 src/test/

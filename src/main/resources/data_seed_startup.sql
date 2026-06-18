@@ -37,17 +37,36 @@ INSERT IGNORE INTO productos (id, nombre, descripcion, precio, stock, activo, ca
 (20, 'Cargador MagSafe 25W', 'Carga inalámbrica MagSafe a 25 W para iPhone 16. Cable trenzado de 1 m, sin adaptador de corriente incluido.', 45.00, 100, 1, 6, 3);
 
 INSERT IGNORE INTO fotos_producto (url_imagen, orden, producto_id) VALUES
-('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mba13-m4-midnight-select-202503', 1, 1),
-('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mba13-m4-midnight-gallery-1-202503', 2, 1),
-('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mbp14-m4-pro-space-black-select-202411', 1, 3),
-('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mbp14-m4-pro-space-black-gallery-1-202411', 2, 3),
+-- Imagen principal de cada producto (orden 1)
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mba13-skyblue-select-202503', 1, 1),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mba15-skyblue-select-202503', 1, 2),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mbp14-spaceblack-select-202410', 1, 3),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mac-mini-hero-202410', 1, 4),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/imac-color-unselect-202601-gallery-1', 1, 5),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-finish-select-202409-6-1inch-ultramarine', 1, 6),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-finish-select-202409-6-7inch-ultramarine', 1, 7),
 ('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-pro-finish-select-202409-6-3inch-deserttitanium', 1, 8),
-('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-pro-gallery-1-202409', 2, 8),
 ('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-pro-finish-select-202409-6-9inch-deserttitanium', 1, 9),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-mini-select-wifi-blue-202410', 1, 10),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MDFV4_AV1', 1, 11),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-pro-11-select-wifi-spaceblack-202405', 1, 12),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MGAE4ref_VW_34FR', 1, 13),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MQDY3ref_VW_34FR', 1, 14),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MC0F4ref_VW_34FR', 1, 15),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/airpods-4-select-202409', 1, 16),
 ('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MXK73', 1, 17),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/airpods-max-select-202409-midnight', 1, 18),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MX2D3', 1, 19),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MX6X3', 1, 20),
+-- Segunda imagen para la galería de algunos productos (orden 2)
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mbp14-silver-select-202410', 2, 3),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-finish-select-202409-6-1inch-teal', 2, 6),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-finish-select-202409-6-7inch-teal', 2, 7),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-mini-select-wifi-starlight-202410', 2, 10),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-pro-11-select-wifi-silver-202405', 2, 12),
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/airpods-4-anc-select-202409', 2, 16),
 ('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MXK73_AV1', 2, 17),
-('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/ipad-pro-11-select-wifi-spacegray-202405', 1, 12),
-('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MQDY3ref_VW_34FR', 1, 14);
+('https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MX2D3_AV1', 2, 19);
 
 INSERT IGNORE INTO carritos (id, fecha_creacion, estado, usuario_id) VALUES
 (1, '2026-04-20 10:00:00', 'ACTIVO',    2),

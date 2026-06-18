@@ -36,16 +36,16 @@ public class AuthService {
         usuario.setNombre(request.getNombre());
         usuario.setApellido(request.getApellido());
         usuario.setRole(Role.ROLE_USER);
-        usuarioRepository.save(usuario);
+        Usuario usuarioGuardado = usuarioRepository.save(usuario);
 
         String token = jwtService.generateToken(
                 org.springframework.security.core.userdetails.User
-                        .withUsername(usuario.getEmail())
-                        .password(usuario.getPassword())
-                        .authorities(usuario.getRole().name())
+                        .withUsername(usuarioGuardado.getEmail())
+                        .password(usuarioGuardado.getPassword())
+                        .authorities(usuarioGuardado.getRole().name())
                         .build()
         );
-        return new AuthResponse(token, usuario.getEmail(), usuario.getRole().name());
+        return new AuthResponse(token, usuarioGuardado.getEmail(), usuarioGuardado.getRole().name(), usuarioGuardado.getId());
     }
 
     public AuthResponse login(LoginRequest request) {
@@ -63,6 +63,6 @@ public class AuthService {
                         .authorities(usuario.getRole().name())
                         .build()
         );
-        return new AuthResponse(token, usuario.getEmail(), usuario.getRole().name());
+        return new AuthResponse(token, usuario.getEmail(), usuario.getRole().name(), usuario.getId());
     }
 }

@@ -38,6 +38,11 @@ class AuthServiceTest {
 
         Mockito.when(usuarioRepository.existsByEmail("usuario@uade.com")).thenReturn(false);
         Mockito.when(passwordEncoder.encode("password")).thenReturn("encoded");
+        Mockito.when(usuarioRepository.save(Mockito.any(Usuario.class))).thenAnswer(invocation -> {
+            Usuario usuario = invocation.getArgument(0);
+            usuario.setId(12L);
+            return usuario;
+        });
         Mockito.when(jwtService.generateToken(Mockito.any())).thenReturn("token");
 
         AuthResponse response = service.register(request);
@@ -55,6 +60,7 @@ class AuthServiceTest {
         assertEquals("token", response.getToken());
         assertEquals("usuario@uade.com", response.getEmail());
         assertEquals("ROLE_USER", response.getRole());
+        assertEquals(12L, response.getUsuarioId());
     }
 
     @Test
@@ -87,6 +93,7 @@ class AuthServiceTest {
         request.setPassword("password");
 
         Usuario usuario = new Usuario();
+        usuario.setId(7L);
         usuario.setEmail("admin@uade.com");
         usuario.setPassword("encoded");
         usuario.setRole(Role.ROLE_ADMIN);
@@ -99,6 +106,7 @@ class AuthServiceTest {
         assertEquals("token-admin", response.getToken());
         assertEquals("admin@uade.com", response.getEmail());
         assertEquals("ROLE_ADMIN", response.getRole());
+        assertEquals(7L, response.getUsuarioId());
         Mockito.verify(authenticationManager).authenticate(Mockito.any());
     }
 

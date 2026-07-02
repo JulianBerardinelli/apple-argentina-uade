@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { getProductImage, formatPrice, handleImgError } from '../utils/format';
 
 const Cart = () => {
-  const { cartItems, removeFromCart, updateQuantity, totalPrice, totalItems } =
+  const { cartItems, removeFromCart, updateQuantity, clearCart, totalPrice, totalItems } =
     useCart();
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
@@ -79,6 +79,14 @@ const Cart = () => {
                     </div>
                   </div>
                 ))}
+
+                <button
+                  className="btn-link"
+                  style={{ color: 'var(--color-danger)', marginTop: 16 }}
+                  onClick={clearCart}
+                >
+                  Vaciar carrito
+                </button>
               </div>
 
               <aside className="cart-summary">

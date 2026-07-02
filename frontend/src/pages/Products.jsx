@@ -46,10 +46,10 @@ const Products = () => {
     }
   };
 
-  const productosFiltrados =
-    categoriaActiva === 'Todos'
-      ? productos
-      : productos.filter((p) => p.categoria?.nombre === categoriaActiva);
+  // Filtro por categoría + orden alfabético.
+  const productosFiltrados = productos
+    .filter((p) => categoriaActiva === 'Todos' || p.categoria?.nombre === categoriaActiva)
+    .sort((a, b) => a.nombre.localeCompare(b.nombre));
 
   return (
     <div className="page">
